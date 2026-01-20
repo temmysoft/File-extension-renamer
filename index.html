@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemmySOFT Extension Renamer - Fast & Beautiful</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">🔄</div>
+                <h1 class="app-title">TemmySOFT Extension Renamer</h1>
+            </div>
+            <div class="stats">
+                <span class="stat-item" id="fileCount">0 files selected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card glass-card">
+                    <div class="upload-icon">📁</div>
+                    <h2>Select Files or Folder</h2>
+                    <p>Choose files or an entire folder to rename extensions</p>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="selectFilesBtn">
+                            <span class="btn-icon">📄</span>
+                            Select Files
+                        </button>
+                        <button class="btn btn-secondary" id="selectFolderBtn">
+                            <span class="btn-icon">📂</span>
+                            Select Folder
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Files Section -->
+            <section class="files-section" id="filesSection" style="display: none;">
+                <div class="control-bar">
+                    <div class="extension-input-group">
+                        <label for="newExtension">New Extension:</label>
+                        <input type="text" id="newExtension" placeholder="e.g., apk, zip, pdf" autocomplete="off" />
+                        <div class="suggestions" id="suggestions"></div>
+                    </div>
+                    <button class="btn btn-clear" id="clearBtn">
+                        <span class="btn-icon">🗑️</span>
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="files-container" id="filesContainer">
+                    <!-- Files will be dynamically added here -->
+                </div>
+
+                <div class="action-bar">
+                    <div class="preview-info">
+                        <span id="changeCount">0 files will be renamed</span>
+                    </div>
+                    <button class="btn btn-success" id="renameBtn" disabled>
+                        <span class="btn-icon">✅</span>
+                        Rename Files
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Notification Toast -->
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

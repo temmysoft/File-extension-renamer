@@ -1,0 +1,56 @@
+{
+  "name": "temmysoft-extension-renamer",
+  "version": "1.0.0",
+  "description": "TemmySOFT Extension Renamer - A modern desktop app to rename file extensions",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "dist": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "file",
+    "rename",
+    "extension",
+    "electron"
+  ],
+  "author": "TemmySOFT",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.temmysoft.extensionrenamer",
+    "productName": "TemmySOFT Extension Renamer",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  }
+}
